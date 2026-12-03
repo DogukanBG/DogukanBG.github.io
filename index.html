@@ -147,6 +147,34 @@
     .rail nav a span { display: none; }
     .row { grid-template-columns: 1fr; gap: .15rem; }
   }
+
+  .selected-research h2 { margin-top: 2rem; }
+  .research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  .research-card {
+    display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+    border: 1px solid #dcdce1; border-radius: 6px; background: #fff;
+    text-decoration: none; transition: border-color .2s ease;
+  }
+  .research-card:hover { border-color: #727278; }
+  .research-card:focus-visible { outline: 2px solid #315ac3; outline-offset: 3px; }
+  .research-media {
+    aspect-ratio: 2 / 1; display: grid; place-items: center; box-sizing: border-box; padding: 8px;
+    border-bottom: 1px solid #e6e5ec; background: #f5f6fb;
+  }
+  .research-media--qubo { background: #fbfaf6; }
+  .research-media img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+  .research-details { display: flex; flex: 1; flex-direction: column; padding: .8rem .85rem .75rem; }
+  .research-card h3 { margin: 0; font-size: 1rem; line-height: 1.25; letter-spacing: -.015em; }
+  .research-card p { margin: .28rem 0 .58rem; font-size: .79rem; line-height: 1.4; color: #4b4b55; }
+  .research-action { margin-top: auto; font-size: .75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .selected-research + h2 { margin-top: 2.4rem; }
+  @media (max-width: 520px) {
+    .selected-research h2 { margin-top: 1.6rem; }
+    .research-grid { grid-template-columns: 1fr; gap: .65rem; }
+    .research-details { padding: .65rem .7rem; }
+    .research-card p { margin: .25rem 0 .3rem; }
+  }
+
 </style>
 </head>
 <body>
@@ -163,8 +191,9 @@
       Saarbrücken, Germany
     </div>
     <nav>
-      <a href="#publications">Publications <span>2</span></a>
+      <a href="#selected-research">Selected Research</a>
       <a href="#news">News</a>
+      <a href="#publications">Publications <span>2</span></a>
       <a href="#awards">Awards</a>
       <a href="cv.pdf">CV (PDF)</a>
       <a href="https://scholar.google.com/citations?user=Jli3NlYAAAAJ&hl=de">Google Scholar</a>
@@ -179,9 +208,9 @@
   <main class="main">
 
     <p class="lead">
-      My Ph.D. research focuses on <strong>foundation model interpretability</strong>, specifically
-      how they represent information and how insights from explainable AI can inform downstream
-      computer vision tasks and other fields. I am currently a Ph.D. student at the
+      My Ph.D. research focuses on <strong>actionable interpretability for foundation models</strong>.
+      I develop tools to understand their internal representations and use those insights to design
+      scalable methods for improving AI safety and alignment. I am currently a Ph.D. student at the
       <strong>Max Planck Institute for Informatics</strong> in Saarbrücken under the supervision of
       <a href="https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning/people/bernt-schiele">Prof. Dr. Bernt Schiele</a>
       and <a href="https://robinhesse.github.io">Robin Hesse</a>.
@@ -195,28 +224,31 @@
       Learning and Intelligent Systems (ELIZA)</a>.
     </p>
 
-    <h2 id="publications">Publications</h2>
-
-    <div class="pub" id="dune">
-      <h3>DUNE: Disentangling Polysemantic Neurons Without Losing Predictive Performance</h3>
-      <div class="authors"><strong>Doğukan Bağcı</strong>, Bernt Schiele, Simone Schaub-Meyer, Jonas Fischer, Robin Hesse</div>
-      <div class="venue">arXiv 2026</div>
-      <p class="summary">DUNE disentangles foundation model neurons into more monosemantic subunits while preserving their original function by design.</p>
-      <div class="refs"><a href="https://arxiv.org/abs/2605.31304">Read DUNE on arXiv</a></div>
-    </div>
-
-    <div class="pub" id="beyond-accuracy">
-      <h3>Beyond Accuracy: What Matters in Designing Well-Behaved Image Classification Models?</h3>
-      <div class="authors">Robin Hesse*, <strong>Doğukan Bağcı*</strong>, Bernt Schiele, Simone Schaub-Meyer, Stefan Roth<br><em>* Equal contribution</em></div>
-      <div class="venue">TMLR 2026 <span class="badge">Featured Certification</span></div>
-      <div class="venue">Presented at ICML 2026</div>
-      <p class="summary">We study nine dimensions of image classification quality, including robustness, calibration, and fairness. We analyze 326 backbone models to see how different scales, training recipes, and model architectures affect these dimensions.</p>
-      <div class="refs">
-        <a href="https://arxiv.org/abs/2503.17110">Read Beyond Accuracy on arXiv</a>
-        <a href="https://github.com/visinf/beyond-accuracy">Code</a>
-        <a href="https://visinf.github.io/beyond-accuracy/">Project Page</a>
+    <section class="selected-research" aria-labelledby="selected-research">
+      <h2 id="selected-research">Selected Research</h2>
+      <div class="research-grid">
+        <a class="research-card" href="https://arxiv.org/abs/2605.31304">
+          <div class="research-media">
+            <img src="images/dune-figure-2.webp" alt="DUNE Figure 2: network decomposition and the corresponding subunit image examples." width="1172" height="486">
+          </div>
+          <div class="research-details">
+            <h3>DUNE</h3>
+            <p>Disentangling polysemantic neurons</p>
+            <span class="research-action">Read the paper</span>
+          </div>
+        </a>
+        <a class="research-card" href="https://visinf.github.io/beyond-accuracy/#:~:text=Interactive%20Plot%20%26%20Table">
+          <div class="research-media research-media--qubo">
+            <img src="images/beyond-accuracy-figure-1.webp" alt="Beyond Accuracy Figure 1: two radar plots comparing training methods and model types." width="940" height="328">
+          </div>
+          <div class="research-details">
+            <h3>Beyond Accuracy</h3>
+            <p>Compare 326 vision models</p>
+            <span class="research-action">Explore the results</span>
+          </div>
+        </a>
       </div>
-    </div>
+    </section>
 
     <h2 id="news">News</h2>
     <div class="row"><div class="when">July 2026</div><div class="what">Attended <strong>ICML 2026</strong> in Seoul, Korea.</div></div>
@@ -226,6 +258,29 @@
     <div class="row"><div class="when">Oct 2025</div><div class="what">Started my research internship at the <strong>Max Planck Institute for Informatics</strong> in Saarbrücken, working on my master's thesis.</div></div>
     <div class="row"><div class="when">Mar 2025</div><div class="what">Joined the <strong>Konrad Zuse School of Excellence ELIZA</strong> as a graduate student and scholarship holder.</div></div>
     <div class="row"><div class="when">Feb 2025</div><div class="what">Started my exchange semester at <strong>ETH Zurich</strong> &amp; <strong>University of Zurich</strong>.</div></div>
+
+    <h2 id="publications">Publications</h2>
+
+    <div class="pub" id="dune">
+      <h3>DUNE: Disentangling Polysemantic Neurons Without Losing Predictive Performance</h3>
+      <div class="authors"><strong>Doğukan Bağcı</strong>, Bernt Schiele, Simone Schaub-Meyer, Jonas Fischer, Robin Hesse</div>
+      <div class="venue">arXiv 2026</div>
+      <p class="summary">DUNE disentangles foundation model neurons into more monosemantic subunits while preserving their original function by design. Adding the subunits’ activations exactly recovers the original neuron’s activation.</p>
+      <div class="refs"><a href="https://arxiv.org/abs/2605.31304">Read DUNE on arXiv</a></div>
+    </div>
+
+    <div class="pub" id="beyond-accuracy">
+      <h3>Beyond Accuracy: What Matters in Designing Well-Behaved Image Classification Models?</h3>
+      <div class="authors">Robin Hesse*, <strong>Doğukan Bağcı*</strong>, Bernt Schiele, Simone Schaub-Meyer, Stefan Roth<br><em>* Equal contribution</em></div>
+      <div class="venue">TMLR 2026 <span class="badge">Featured Certification</span></div>
+      <div class="venue">Presented at ICML 2026</div>
+      <p class="summary">We study nine dimensions of image classification quality, including robustness, calibration, and fairness. We analyze 326 backbone models to see how different scales, training recipes, and model architectures affect these dimensions. We introduce QUBA, a score that ranks models across these dimensions.</p>
+      <div class="refs">
+        <a href="https://arxiv.org/abs/2503.17110">Read Beyond Accuracy on arXiv</a>
+        <a href="https://github.com/visinf/beyond-accuracy">Code</a>
+        <a href="https://visinf.github.io/beyond-accuracy/#:~:text=Interactive%20Plot%20%26%20Table">Interactive results</a>
+      </div>
+    </div>
 
     <h2 id="awards">Awards &amp; Honors</h2>
     <div class="row"><div class="when">2026</div><div class="what"><strong>Featured Certification</strong> — TMLR, for "Beyond Accuracy: What Matters in Designing Well-Behaved Image Classification Models?"</div></div>
