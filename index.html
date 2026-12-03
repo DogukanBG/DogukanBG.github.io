@@ -50,18 +50,16 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
 <style>
   :root {
     --ink:   #000;
     --gray:  #555;
     --line:  #ddd;
-    --sans:  'Libre Franklin', Helvetica, Arial, sans-serif;
-    --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   }
 
   body {
-    font: 18px/1.62 var(--serif);
+    font: 18px/1.62 Inter, system-ui, sans-serif;
     color: var(--ink);
     background: #fff;
     margin: 0;
@@ -81,14 +79,14 @@
   .rail { position: sticky; top: 2.5rem; align-self: start; }
   .rail img { display: block; width: 6.5rem; height: 6.5rem; object-fit: cover; border-radius: 50%; margin-bottom: 1rem; }
   .rail h1 {
-    font-family: var(--serif); font-weight: 700; font-size: 1.5rem;
+    font-weight: 700; font-size: 1.5rem;
     line-height: 1.15; letter-spacing: -.015em; margin: 0 0 .35rem;
   }
   .rail .role {
-    font-family: var(--sans); font-size: .78rem; line-height: 1.5; color: var(--gray);
+    font-size: .78rem; line-height: 1.5; color: var(--gray);
     margin-bottom: 1.4rem;
   }
-  .rail nav { font-family: var(--sans); font-size: .78rem; }
+  .rail nav { font-size: .78rem; }
   .rail nav a {
     display: block; padding: .38rem 0; border-top: 1px solid var(--line);
     text-decoration: none; color: var(--ink);
@@ -105,7 +103,7 @@
   b, strong { font-weight: 600; }
 
   h2 {
-    font-family: var(--sans); font-size: .72rem; font-weight: 700;
+    font-size: .72rem; font-weight: 700;
     letter-spacing: .16em; text-transform: uppercase; color: var(--gray);
     margin: 3rem 0 .9rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink);
   }
@@ -115,7 +113,7 @@
     padding: .8rem 0; border-bottom: 1px solid var(--line); align-items: baseline;
   }
   .row .when {
-    font-family: var(--sans); font-size: .72rem; font-weight: 600;
+    font-size: .72rem; font-weight: 600;
     color: var(--gray); letter-spacing: .04em;
   }
   .row .what { font-size: .98rem; line-height: 1.5; }
@@ -124,16 +122,16 @@
   .pub h3 { font-weight: 600; font-size: 1.12rem; line-height: 1.3; margin: 0 0 .3rem; }
   .pub .authors { font-size: .93rem; line-height: 1.45; }
   .pub .venue {
-    font-family: var(--sans); font-size: .7rem; font-weight: 600; letter-spacing: .09em;
+    font-size: .7rem; font-weight: 600; letter-spacing: .09em;
     text-transform: uppercase; color: var(--gray); margin-top: .35rem;
   }
   .pub .venue .badge { border: 1px solid var(--ink); color: var(--ink); padding: .05rem .35rem; margin-left: .3rem; }
   .pub .summary { font-size: .98rem; line-height: 1.5; margin: .45rem 0 0; }
-  .pub .refs { font-family: var(--sans); font-size: .79rem; margin-top: .4rem; }
+  .pub .refs { font-size: .79rem; margin-top: .4rem; }
   .pub .refs a { margin-right: .85rem; }
 
   footer {
-    font-family: var(--sans); font-size: .73rem; color: var(--gray); line-height: 1.7;
+    font-size: .73rem; color: var(--gray); line-height: 1.7;
     margin-top: 3rem; padding-top: .8rem; border-top: 2px solid var(--ink);
   }
   footer .ft-head {
